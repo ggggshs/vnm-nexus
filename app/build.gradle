@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.vnm.nexus'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.vnm.nexus'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // سيتم قراءة القيم من local.properties أثناء البناء
+        buildConfigField "String", "BOT_TOKEN", "\"${project.properties['BOT_TOKEN']}\""
+        buildConfigField "String", "OWNER_ID", "\"${project.properties['OWNER_ID']}\""
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'org.json:json:20230227'
+}
