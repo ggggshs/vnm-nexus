@@ -119,7 +119,7 @@ class BotService : Service() {
         try {
             val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
             val metrics = DisplayMetrics()
-            wm.defaultDisplay.getRealMetrics(metrics)   // استخدام getRealMetrics للحصول على الدقة الكاملة
+            wm.defaultDisplay.getRealMetrics(metrics)
             val width = metrics.widthPixels
             val height = metrics.heightPixels
             val density = metrics.densityDpi
@@ -132,7 +132,6 @@ class BotService : Service() {
                 imageReader!!.surface, null, null
             )
 
-            // الانتظار قليلاً لضمان تحديث الشاشة ثم التقاط الصورة
             Handler(Looper.getMainLooper()).postDelayed({
                 val image = imageReader?.acquireLatestImage()
                 if (image != null) {
@@ -148,12 +147,11 @@ class BotService : Service() {
                 } else {
                     sendMessage(chatId, "❌ Screenshot failed: image is null")
                 }
-                // تنظيف الموارد
                 virtualDisplay?.release()
                 imageReader?.close()
                 virtualDisplay = null
                 imageReader = null
-            }, 800)  // 800 ميلي ثانية مهلة كافية
+            }, 800)
         } catch (e: Exception) {
             Log.e("VNM_LOG", "capture error: ${e.message}")
             sendMessage(chatId, "Error: ${e.message}")

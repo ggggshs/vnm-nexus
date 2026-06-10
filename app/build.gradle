@@ -8,7 +8,6 @@ android {
         targetSdk 34
         versionCode 1
         versionName '1.0'
-        // سيتم قراءة القيم من local.properties أثناء البناء
         buildConfigField "String", "BOT_TOKEN", "\"${project.properties['BOT_TOKEN']}\""
         buildConfigField "String", "OWNER_ID", "\"${project.properties['OWNER_ID']}\""
     }
